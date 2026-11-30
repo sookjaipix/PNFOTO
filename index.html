@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PNFOTO — ระบบใบจองคิวงาน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation (Desktop) / Bottom Nav (Mobile) -->
+    <aside class="sidebar no-print">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+            <circle cx="12" cy="13" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name" id="sidebar-studio-name">PNFOTO</div>
+          <div class="brand-sub">ระบบจัดการคิว &amp; ใบจอง</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="เมนูหลัก">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          <span>คิวงานทั้งหมด</span>
+        </button>
+        <button class="nav-item" data-view="calendar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>ปฏิทินคิวว่าง</span>
+        </button>
+        <button class="nav-item" data-view="create">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>ออกใบจองคิว</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>ตั้งค่าสตูดิโอ</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-sm w-full" id="btn-reset-demo">รีเซ็ตข้อมูลตัวอย่าง</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- VIEW 1: DASHBOARD & BOOKING LIST -->
+      <section id="view-dashboard" class="view active">
+        <header class="page-header no-print">
+          <div>
+            <h1>รายการจองคิวงาน</h1>
+            <p class="subtitle">ติดตามสถานะมัดจำ คิวงานที่กำลังจะมาถึง และออกใบจองให้ลูกค้า</p>
+          </div>
+          <button class="btn btn-primary" id="btn-quick-create">
+            <span>+ ออกใบจองคิวใหม่</span>
+          </button>
+        </header>
+
+        <!-- KPI Summary -->
+        <div class="kpi-grid no-print" id="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">คิวงานทั้งหมด</span>
+            <strong class="kpi-value" id="kpi-total">0</strong>
+            <span class="kpi-hint">ไม่รวมงานที่ยกเลิก</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">รอมัดจำ</span>
+            <strong class="kpi-value text-amber" id="kpi-pending">0</strong>
+            <span class="kpi-hint">รอโอนยืนยันคิว</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">มัดจำรับแล้ว</span>
+            <strong class="kpi-value text-emerald" id="kpi-deposit">฿0</strong>
+            <span class="kpi-hint">จากคิวที่ยืนยันแล้ว</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">ยอดคงเหลือรอเก็บ</span>
+            <strong class="kpi-value" id="kpi-balance">฿0</strong>
+            <span class="kpi-hint">ชำระหน้างาน/ส่งงาน</span>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="toolbar no-print">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" />
+          </div>
+          <div class="filter-pills" id="status-filters">
+            <button class="pill active" data-status="all">ทั้งหมด</button>
+            <button class="pill" data-status="pending_deposit">รอมัดจำ</button>
+            <button class="pill" data-status="confirmed">มัดจำแล้ว</button>
+            <button class="pill" data-status="shot">ถ่ายทำแล้ว</button>
+            <button class="pill" data-status="delivered">ส่งงานแล้ว</button>
+            <button class="pill" data-status="cancelled">ยกเลิก</button>
+          </div>
+        </div>
+
+        <!-- Booking Cards List -->
+        <div class="booking-list" id="booking-list"></div>
+      </section>
+
+      <!-- VIEW 2: AVAILABILITY CALENDAR -->
+      <section id="view-calendar" class="view">
+        <header class="page-header no-print">
+          <div>
+            <h1>ปฏิทินคิวงาน</h1>
+            <p class="subtitle">ตรวจสอบวันว่าง ป้องกันคิวซ้อน และคลิกวันที่เพื่อจองคิวทันที</p>
+          </div>
+          <div class="calendar-controls">
+            <button class="btn btn-outline btn-sm" id="cal-prev">&larr; เดือนก่อน</button>
+            <strong id="cal-month-label" class="cal-month-title"></strong>
+            <button class="btn btn-outline btn-sm" id="cal-next">เดือนถัดไป &rarr;</button>
+          </div>
+        </header>
+
+        <div class="calendar-layout">
+          <div class="calendar-card">
+            <div class="cal-weekdays">
+              <div>อา.</div><div>จ.</div><div>อ.</div><div>พ.</div><div>พฤ.</div><div>ศ.</div><div>ส.</div>
+            </div>
+            <div class="cal-days" id="cal-days"></div>
+            <div class="cal-legend">
+              <span><i class="dot dot-confirmed"></i> มัดจำแล้ว</span>
+              <span><i class="dot dot-pending"></i> รอมัดจำ</span>
+              <span><i class="dot dot-delivered"></i> ถ่าย/ส่งงานแล้ว</span>
+            </div>
+          </div>
+
+          <div class="card day-detail-card" id="day-detail-card">
+            <h3 id="selected-date-title">เลือกวันที่บนปฏิทิน</h3>
+            <div id="selected-date-jobs" class="day-jobs-list">
+              <p class="muted">คลิกวันที่เพื่อดูรายละเอียดคิวงาน หรือกดเพิ่มคิวใหม่ในวันนั้น</p>
+            </div>
+            <button class="btn btn-primary w-full mt-3" id="btn-book-selected-date" style="display:none;">+ จองคิววันนี้</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: CREATE / EDIT BOOKING FORM -->
+      <section id="view-create" class="view">
+        <header class="page-header no-print">
+          <div>
+            <h1 id="form-page-title">ออกใบจองคิวใหม่</h1>
+            <p class="subtitle">กรอกรายละเอียดงานและยอดมัดจำ ระบบจะสร้าง Digital Booking Slip ให้อัตโนมัติ</p>
+          </div>
+          <button class="btn btn-ghost" id="btn-cancel-form">ยกเลิก</button>
+        </header>
+
+        <form id="booking-form" class="form-grid">
+          <input type="hidden" id="edit-booking-id" />
+
+          <div class="card form-section">
+            <h3>1. ข้อมูลลูกค้า</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="client-name">ชื่อลูกค้า / ชื่อเล่น *</label>
+                <input type="text" id="client-name" required />
+              </div>
+              <div class="field">
+                <label for="client-phone">เบอร์โทรศัพท์ *</label>
+                <input type="tel" id="client-phone" required />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="client-facebook">Facebook / ลิงก์โปรไฟล์</label>
+                <input type="text" id="client-facebook" />
+              </div>
+              <div class="field">
+                <label for="booking-status">สถานะใบจอง</label>
+                <select id="booking-status">
+                  <option value="pending_deposit">รอมัดจำ</option>
+                  <option value="confirmed">มัดจำแล้ว (Confirmed)</option>
+                  <option value="shot">ถ่ายทำเสร็จสิ้น</option>
+                  <option value="delivered">ส่งงานแล้ว</option>
+                  <option value="cancelled">ยกเลิกคิว</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-section">
+            <h3>2. รายละเอียดวันเวลา &amp; สถานที่</h3>
+            <div class="field-row">
+              <div class="field">
+                <label for="job-type">ประเภทงาน *</label>
+                <select id="job-type" required>
+                  <option value="ถ่ายภาพรับปริญญา">ถ่ายภาพรับปริญญา</option>
+                  <option value="Wedding / งานแต่งงาน">Wedding / งานแต่งงาน</option>
+                  <option value="Pre-Wedding">Pre-Wedding</option>
+                  <option value="Event / งานอีเวนต์">Event / งานอีเวนต์</option>
+                  <option value="Portrait / โปรไฟล์">Portrait / โปรไฟล์</option>
+                  <option value="Product / ถ่ายสินค้า">Product / ถ่ายสินค้า</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="shoot-date">วันที่ถ่ายทำ *</label>
+                <input type="date" id="shoot-date" required />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="time-slot">ช่วงเวลา *</label>
+                <select id="time-slot" required>
+                  <option value="ครึ่งวันเช้า (07:30 - 12:00)">ครึ่งวันเช้า (07:30 - 12:00)</option>
+                  <option value="ครึ่งวันบ่าย (13:00 - 17:30)">ครึ่งวันบ่าย (13:00 - 17:30)</option>
+                  <option value="เต็มวัน (08:00 - 17:00)">เต็มวัน (08:00 - 17:00)</option>
+                  <option value="งานเย็น / กลางคืน (17:00 - 22:00)">งานเย็น / กลางคืน (17:00 - 22:00)</option>
+                  <option value="ระบุเวลาเอง">ระบุเวลาเอง</option>
+                </select>
+              </div>
+              <div class="field" id="custom-time-wrap" style="display:none;">
+                <label for="custom-time">ระบุช่วงเวลา</label>
+                <input type="text" id="custom-time" />
+              </div>
+              <div class="field">
+                <label for="location">สถานที่ / โลเคชัน *</label>
+                <input type="text" id="location" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="card form-section">
+            <h3>3. แพ็กเกจและค่าบริการ</h3>
+            <div class="field">
+              <label for="package-select">เลือกแพ็กเกจ (ดึงราคาและรายละเอียดอัตโนมัติ)</label>
+              <select id="package-select"></select>
+            </div>
+            <div class="field-row three-col">
+              <div class="field">
+                <label for="base-price">ค่าบริการแพ็กเกจ (บาท) *</label>
+                <input type="number" id="base-price" min="0" required value="3500" />
+              </div>
+              <div class="field">
+                <label for="travel-fee">ค่าเดินทาง/ที่พัก (บาท)</label>
+                <input type="number" id="travel-fee" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label for="discount">ส่วนลด (บาท)</label>
+                <input type="number" id="discount" min="0" value="0" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="deposit-amount">ยอดมัดจำจองคิว (บาท) *</label>
+                <input type="number" id="deposit-amount" min="0" required value="1000" />
+              </div>
+              <div class="field">
+                <label>สรุปยอดสุทธิ &amp; คงเหลือ</label>
+                <div class="price-summary-box">
+                  <div>ยอดรวมสุทธิ: <strong id="calc-total">฿3,500</strong></div>
+                  <div>คงเหลือชำระวันงาน: <strong id="calc-balance" class="text-amber">฿2,500</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="deliverables">รายละเอียดสิ่งที่ลูกค้าจะได้รับ</label>
+              <textarea id="deliverables" rows="2"></textarea>
+            </div>
+            <div class="field">
+              <label for="booking-notes">หมายเหตุ / เงื่อนไขเพิ่มเติม</label>
+              <textarea id="booking-notes" rows="2"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg">บันทึก &amp; เปิดใบจองคิว</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- VIEW 4: SETTINGS -->
+      <section id="view-settings" class="view">
+        <header class="page-header no-print">
+          <div>
+            <h1>ตั้งค่าสตูดิโอ &amp; แพ็กเกจ</h1>
+            <p class="subtitle">ข้อมูลนี้จะแสดงบนหัวใบจองคิวและส่วนท้ายเอกสาร</p>
+          </div>
+        </header>
+
+        <div class="settings-grid">
+          <form id="studio-settings-form" class="card form-section">
+            <h3>ข้อมูลสตูดิโอ / ช่างภาพ</h3>
+            <div class="field">
+              <label for="set-studio-name">ชื่อสตูดิโอ / ชื่อเพจช่างภาพ</label>
+              <input type="text" id="set-studio-name" required />
+            </div>
+            <div class="field">
+              <label for="set-tagline">คำโปรยใต้โลโก้</label>
+              <input type="text" id="set-tagline" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="set-phone">เบอร์โทรติดต่อ</label>
+                <input type="text" id="set-phone" />
+              </div>
+              <div class="field">
+                <label for="set-line">Facebook Page / ช่องทางติดต่อ</label>
+                <input type="text" id="set-line" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-sheets-url">Google Apps Script URL (สำหรับบันทึกข้อมูลลง Google Sheet)</label>
+              <input type="url" id="set-sheets-url" />
+              <div class="field-hint">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                ต้องตั้งค่า Google Apps Script ก่อน —
+                <a href="#" id="btn-show-script-guide" class="link-inline">ดูคู่มือการตั้งค่า</a>
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-terms">เงื่อนไขการจองมาตรฐาน (Terms &amp; Conditions)</label>
+              <textarea id="set-terms" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">บันทึกการตั้งค่า</button>
+          </form>
+
+          <div class="card form-section">
+            <h3>แพ็กเกจถ่ายภาพ</h3>
+            <div id="packages-list" class="packages-list"></div>
+            <hr class="divider" />
+            <h4>เพิ่มแพ็กเกจใหม่</h4>
+            <form id="add-package-form" class="mt-2">
+              <div class="field">
+                <label for="pkg-name">ชื่อแพ็กเกจ</label>
+                <input type="text" id="pkg-name" required />
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="pkg-price">ราคา (บาท)</label>
+                  <input type="number" id="pkg-price" required min="0" />
+                </div>
+                <div class="field">
+                  <label for="pkg-deposit">มัดจำแนะนำ (บาท)</label>
+                  <input type="number" id="pkg-deposit" required min="0" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="pkg-desc">สิ่งที่ได้รับ</label>
+                <input type="text" id="pkg-desc" required />
+              </div>
+              <button type="submit" class="btn btn-outline w-full">+ เพิ่มแพ็กเกจ</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: DIGITAL BOOKING SLIP (E-VOUCHER) -->
+  <div id="slip-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container">
+      <!-- Action Bar (Hidden when printing) -->
+      <div class="slip-toolbar no-print">
+        <div class="slip-toolbar-left">
+          <button class="btn btn-ghost btn-sm" id="btn-close-slip">&larr; ปิดหน้าต่าง</button>
+        </div>
+        <div class="slip-toolbar-right">
+          <button class="btn btn-sheets btn-sm" id="btn-save-to-sheets">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            บันทึกลง Google Sheet
+          </button>
+          <button class="btn btn-outline btn-sm" id="btn-google-calendar">บันทึกไป Google Calendar</button>
+          <button class="btn btn-outline btn-sm" id="btn-copy-summary">คัดลอกข้อความใบจอง</button>
+          <button class="btn btn-outline btn-sm" id="btn-download-jpeg">บันทึกเป็นรูป (JPEG)</button>
+          <button class="btn btn-primary btn-sm" id="btn-print-slip">พิมพ์ / PDF</button>
+        </div>
+      </div>
+
+      <!-- The Printable / Exportable Digital Booking Slip -->
+      <div class="slip-paper" id="slip-paper">
+        <div class="slip-header">
+          <div>
+            <div class="slip-studio-name" id="slip-studio-name">PNFOTO</div>
+            <div class="slip-studio-sub" id="slip-studio-tagline">Photography &amp; Visual Storytelling</div>
+          </div>
+          <div class="slip-doc-meta">
+            <div class="slip-doc-label">BOOKING SLIP / ใบจองคิวงาน</div>
+            <div class="slip-doc-id" id="slip-id">BK-2026-001</div>
+            <span class="status-badge" id="slip-status-badge">รอมัดจำ</span>
+          </div>
+        </div>
+
+        <div class="slip-highlight-grid">
+          <div class="slip-highlight-box">
+            <span class="hl-label">วันที่ถ่ายทำ (Shoot Date)</span>
+            <strong class="hl-value" id="slip-date">-</strong>
+          </div>
+          <div class="slip-highlight-box">
+            <span class="hl-label">ช่วงเวลา (Time Slot)</span>
+            <strong class="hl-value" id="slip-time">-</strong>
+          </div>
+          <div class="slip-highlight-box wide">
+            <span class="hl-label">สถานที่ (Location)</span>
+            <strong class="hl-value" id="slip-location">-</strong>
+          </div>
+        </div>
+
+        <div class="slip-info-cols">
+          <div>
+            <div class="slip-section-title">ข้อมูลลูกค้า (Client)</div>
+            <div class="slip-kv"><span>ชื่อลูกค้า:</span> <strong id="slip-client-name">-</strong></div>
+            <div class="slip-kv"><span>เบอร์โทร:</span> <span id="slip-client-phone">-</span></div>
+          </div>
+          <div>
+            <div class="slip-section-title">รายละเอียดงาน (Job Details)</div>
+            <div class="slip-kv"><span>ประเภทงาน:</span> <strong id="slip-job-type">-</strong></div>
+            <div class="slip-kv"><span>แพ็กเกจ:</span> <span id="slip-package">-</span></div>
+            <div class="slip-kv"><span>ออกใบจองเมื่อ:</span> <span id="slip-created-at">-</span></div>
+          </div>
+        </div>
+
+        <div class="slip-deliverables" id="slip-deliverables-box">
+          <div class="slip-section-title">สิ่งที่ลูกค้าจะได้รับ (Deliverables)</div>
+          <p id="slip-deliverables"></p>
+        </div>
+
+        <table class="slip-price-table">
+          <thead>
+            <tr>
+              <th>รายการค่าบริการ</th>
+              <th class="text-right">จำนวนเงิน</th>
+            </tr>
+          </thead>
+          <tbody id="slip-price-rows"></tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td>ยอดรวมสุทธิ (Total)</td>
+              <td class="text-right" id="slip-total">฿0</td>
+            </tr>
+            <tr class="deposit-row">
+              <td>ยอดมัดจำจองคิว (Deposit)</td>
+              <td class="text-right" id="slip-deposit">฿0</td>
+            </tr>
+            <tr class="balance-row">
+              <td>ยอดคงเหลือชำระวันงาน / ส่งงาน (Balance Due)</td>
+              <td class="text-right" id="slip-balance">฿0</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="slip-terms-box">
+          <div class="slip-terms-title">เงื่อนไขการจองและนโยบาย (Terms &amp; Notes)</div>
+          <p class="slip-terms-text" id="slip-terms"></p>
+          <p class="slip-notes-text" id="slip-notes"></p>
+        </div>
+
+        <div class="slip-footer">
+          <span id="slip-contact-footer">ติดต่อช่างภาพ: -</span>
+          <span>เอกสารอิเล็กทรอนิกส์ / BOOKING SLIP</span>
+        </div>
+      </div>
+
+      <!-- Admin Quick Status Bar -->
+      <div class="admin-action-bar no-print" id="admin-action-bar">
+        <span>เปลี่ยนสถานะด่วน:</span>
+        <div class="quick-status-btns" id="quick-status-btns">
+          <button class="btn btn-sm btn-outline" data-set-status="pending_deposit">รอมัดจำ</button>
+          <button class="btn btn-sm btn-outline" data-set-status="confirmed">ยืนยันมัดจำแล้ว</button>
+          <button class="btn btn-sm btn-outline" data-set-status="shot">ถ่ายทำแล้ว</button>
+          <button class="btn btn-sm btn-outline" data-set-status="delivered">ส่งงานแล้ว</button>
+        </div>
+        <div class="admin-edit-btns">
+          <button class="btn btn-sm btn-outline" id="btn-edit-from-slip">แก้ไขข้อมูล</button>
+          <button class="btn btn-sm btn-danger-outline" id="btn-delete-from-slip">ลบใบจอง</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Apps Script Guide Modal -->
+  <div id="script-guide-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal-container" style="max-width:680px;">
+      <div class="card" style="padding:28px 32px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+          <h2 style="font-size:18px;font-weight:700;letter-spacing:-0.03em;">ตั้งค่า Google Apps Script เพื่อบันทึกลง Google Sheet</h2>
+          <button class="btn btn-ghost btn-sm" id="btn-close-script-guide">✕ ปิด</button>
+        </div>
+        <ol class="guide-steps">
+          <li>เปิด <a href="https://docs.google.com/spreadsheets/create" target="_blank" rel="noopener" class="link-inline">Google Sheets ใหม่</a> แล้วตั้งชื่อตามต้องการ (เช่น "PNFOTO - คิวงาน")</li>
+          <li>ในเมนู <strong>Extensions → Apps Script</strong> แล้วลบโค้ดเดิมออกทั้งหมด แล้ววางโค้ดด้านล่างแทน</li>
+          <li>กด <strong>Deploy → New deployment</strong> → เลือก Type: <strong>Web app</strong> → ตั้ง "Execute as": <strong>Me</strong> และ "Who has access": <strong>Anyone</strong> → กด Deploy และอนุญาต Permission</li>
+          <li>คัดลอก <strong>Web app URL</strong> ที่ได้ ไปวางในช่อง "Google Apps Script URL" ในหน้าตั้งค่าด้านบน</li>
+        </ol>
+        <div class="code-block-wrap">
+          <div class="code-block-header">
+            <span>Code.gs — วางใน Apps Script</span>
+            <button class="btn btn-outline btn-sm" id="btn-copy-script">คัดลอกโค้ด</button>
+          </div>
+          <pre id="apps-script-code" class="code-block">const SHEET_NAME = 'คิวงาน';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    let sheet = ss.getSheetByName(SHEET_NAME);
+
+    if (!sheet) {
+      sheet = ss.insertSheet(SHEET_NAME);
+      sheet.appendRow([
+        'เลขที่ใบจอง', 'สถานะ', 'ชื่อลูกค้า', 'เบอร์โทร', 'Facebook',
+        'ประเภทงาน', 'วันที่ถ่ายทำ', 'ช่วงเวลา', 'สถานที่', 'แพ็กเกจ',
+        'ค่าบริการ', 'ค่าเดินทาง', 'ส่วนลด', 'ยอดรวมสุทธิ',
+        'ยอดมัดจำ', 'ยอดคงเหลือ', 'รายละเอียด', 'หมายเหตุ', 'วันที่ออกใบจอง', 'บันทึกเมื่อ'
+      ]);
+      sheet.setFrozenRows(1);
+    }
+
+    const total = Math.max(0, (data.basePrice||0) + (data.travelFee||0) - (data.discount||0));
+    const balance = Math.max(0, total - (data.depositAmount||0));
+
+    sheet.appendRow([
+      data.id, data.status, data.clientName, data.clientPhone, data.clientFacebook || '',
+      data.jobType, data.shootDate, data.timeSlot, data.location, data.packageName || '',
+      data.basePrice || 0, data.travelFee || 0, data.discount || 0, total,
+      data.depositAmount || 0, balance,
+      data.deliverables || '', data.notes || '', data.createdAt,
+      new Date().toLocaleString('th-TH', { timeZone: 'Asia/Bangkok' })
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'ok', row: sheet.getLastRow() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}</pre>
+        </div>
+        <p class="muted" style="margin-top:14px;font-size:12px;">⚠️ ทุกครั้งที่กดปุ่ม "บันทึกลง Google Sheet" ระบบจะเพิ่มแถวใหม่ใน Sheet โดยอัตโนมัติ ข้อมูลเดิมจะไม่ถูกเขียนทับ</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
